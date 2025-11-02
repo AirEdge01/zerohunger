@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zero Hunger | Get Started (Google Sign-In)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">ZERO <span>HUNGER</span></div>
+        <input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
+        <label for="nav-check" class="nav-toggle" aria-label="Toggle navigation">☰</label>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container get-started-page">
+
+        <section class="signup-hero card">
+            <div class="signup-hero-left">
+                <h1>Create your Zero Hunger account</h1>
+                <p class="lead muted">Choose how you'd like to participate then complete the quick signup form
+                    tailored for that role.</p>
+
+                <div class="signup-form card">
+                    <h2 id="role-title">Get started</h2>
+
+
+                    <div id="roleSelect" class="role-select">
+                        <p>Select your role to continue:</p>
+                        <div class="form-row">
+                            <a class="btn role-btn" style="text-decoration: none;" href="get-donor.html">Donor</a>
+                            <a class="btn role-btn" style="text-decoration: none;" href="get-receiver.html">Receiver</a>
+
+                        </div>
+                    </div>
+
+
+                    <form id="roleForm" class="hidden">
+                        <input type="hidden" name="role" id="roleInput" value="">
+
+                        <div class="form-row">
+                            <label class="input-label">First name
+                                <input type="text" name="firstname" placeholder="First name" required>
+                            </label>
+                            <label class="input-label">Surname
+                                <input type="text" name="surname" placeholder="Surname" required>
+                            </label>
+                        </div>
+
+                        <label class="input-label">Email
+                            <input type="email" name="email" placeholder="you@example.com" required>
+                        </label>
+
+                        <label class="input-label">Phone number
+                            <input type="tel" name="phone" placeholder="+234 800 000 0000" required>
+                        </label>
+
+                        <label class="input-label">Password
+                            <input type="password" name="password" placeholder="Create a password" minlength="6"
+                                required>
+                        </label>
+
+
+                        <div class="role-fields" data-role-for="donor" style="display:none;">
+                            <label class="input-label">Organization (optional)
+                                <input type="text" name="organization" placeholder="Organisation or kitchen name">
+                            </label>
+                            <label class="input-label">Donation type
+                                <select name="donation_type">
+                                    <option value="">Select type</option>
+                                    <option>Cooked meals</option>
+                                    <option>Packaged food</option>
+                                    <option>Produce</option>
+                                </select>
+                            </label>
+                        </div>
+
+
+                        <div class="role-fields" data-role-for="receiver" style="display:none;">
+                            <label class="input-label">Household size
+                                <input type="number" name="household_size" min="1" placeholder="Number of people">
+                            </label>
+                            <label class="input-label">Pickup location
+                                <input type="text" name="pickup_location" placeholder="Street, neighbourhood">
+                            </label>
+                        </div>
+
+
+                        <div class="role-fields" data-role-for="volunteer" style="display:none;">
+                            <label class="input-label">Availability (days/times)
+                                <input type="text" name="availability" placeholder="e.g. Weekends, Evenings">
+                            </label>
+                            <label class="checkbox-label"><input type="checkbox" name="can_drive"> I can help with
+                                pickups/transport</label>
+                        </div>
+
+                        <label class="checkbox-label"><input type="checkbox" name="terms" required> I agree to the Terms
+                            and Privacy Policy</label>
+
+                        <div class="form-actions">
+                            <button class="btn get-started" type="submit">Create Account</button>
+                            <button class="btn" type="button" id="roleBack">Back</button>
+                        </div>
+                    </form>
+
+                    <p class="muted small oauth-note">Accounts are stored in your browser for this demo. For a
+                        production system we'd use a secure backend.</p>
+                </div>
+
+            </div>
+
+            <aside class="signup-hero-right">
+                <h3>Why join?</h3>
+                <ul class="benefits">
+                    <li> Reduce food waste and help your neighbours</li>
+                    <li> Easily connect with local donors and receivers</li>
+                    <li> Fast posting and request matching</li>
+                    <li> Private only share what you want</li>
+                </ul>
+
+                <div class="trust card">
+                    <h4>Community Safety</h4>
+                    <p class="muted small">We encourage clear pickup instructions, basic hygiene and allergy notes. You
+                        control what you share.</p>
+                </div>
+            </aside>
+        </section>
+
+    </main>
+
+
+    <foot>
+        <p
+            style="background: #0b7a35;color: white;text-align: center;position: fixed;bottom: 0;width: 100%;padding:15px ;">
+            &copy; 2025 Zero Hunger | Designed by AirEdge</p>
+    </foot>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">ZERO <span>HUNGER</span></div>
+        <input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
+        <label for="nav-check" class="nav-toggle" aria-label="Toggle navigation">☰</label>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container get-started-page">
+        <section class="signup-hero card">
+            <div class="signup-hero-left">
+                <h1>Welcome back</h1>
+                <p class="lead muted">Sign in to continue to your Zero Hunger dashboard.</p>
+
+                <div class="signup-form card">
+                    <h2>Sign in</h2>
+                    <form id="loginForm">
+                        <label class="input-label">Email
+                            <input type="email" id="eMail" placeholder="you@example.com" required>
+                        </label>
+
+                        <label class="input-label">Password
+                            <input type="password" id="passWord" placeholder="Your password" required>
+                        </label>
+
+                    </form>
+                    <div class="form-actions">
+                        <button class="btn get-started" onclick="login()">Sign in</button>
+                        <a href="get.html" class="link">Create an account</a>
+                    </div>
+
+                    <p class="muted small oauth-note">This demo checks the locally stored account created on signup.</p>
+                </div>
+
+            </div>
+
+            <aside class="signup-hero-right">
+                <h3>Need help signing in?</h3>
+                <p class="muted small">If you forgot your password you will need to recreate your account in this demo.
+                </p>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Zero Hunger | Designed by AirEdge</p>
+    </footer>
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+        import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAD_7x0ZMXWZeDXIgRivZdWHVstj2VTsIA",
+            authDomain: "zero-hunger-d3960.firebaseapp.com",
+            projectId: "zero-hunger-d3960",
+            storageBucket: "zero-hunger-d3960.firebasestorage.app",
+            databaseURL: "https://zero-hunger-d3960-default-rtdb.firebaseio.com",
+            messagingSenderId: "139776321461",
+            appId: "1:139776321461:web:11518bd7c065ca20ec5bfc"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+
+        window.login = async () => {
+            const email = eMail.value.trim();
+            const password = passWord.value.trim();
+
+            if (!email || !password) {
+                alert("Please enter both email and password.");
+                return;
+            }
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                const uid = user.uid;
+
+
+                const donorRef = ref(db, `users/donor/${uid}`);
+                const donorSnap = await get(donorRef);
+
+                if (donorSnap.exists()) {
+
+                    window.location.href = "donor.html";
+                    return;
+                }
+
+
+                const receiverRef = ref(db, `users/receiver/${uid}`);
+                const receiverSnap = await get(receiverRef);
+
+                if (receiverSnap.exists()) {
+
+                    window.location.href = "dashboard.html";
+                    return;
+                }
+
+
+                alert("User record not found. Please contact admin or sign up again.");
+
+            } catch (error) {
+                console.error("Login error:", error);
+                alert("Invalid email or password. Please try again.");
+            }
+        };
+    </script>
+
+
+</body>
+
+</html>

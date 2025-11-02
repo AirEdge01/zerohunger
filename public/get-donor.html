@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Zero Hunger | Donor Signup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">ZERO <span>HUNGER</span></div>
+        <input type="checkbox" id="nav-check" class="nav-check" aria-hidden="true">
+        <label for="nav-check" class="nav-toggle" aria-label="Toggle navigation">☰</label>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main class="container get-started-page">
+        <section class="signup-hero card">
+            <div class="signup-hero-left">
+                <h1>Donor Signup</h1>
+                <p class="lead muted">Thanks for helping fill these details to create a donor account.</p>
+
+                <div class="signup-form card">
+                    <input type="hidden" name="role" value="donor">
+
+                    <div class="form-row">
+                        <label class="input-label">First name
+                            <input type="text" name="firstname" placeholder="First name" required id="fName">
+                        </label>
+                        <label class="input-label">Surname
+                            <input type="text" name="surname" placeholder="Surname" required id="sName">
+                        </label>
+                    </div>
+
+                    <label class="input-label">Email
+                        <input type="email" name="email" placeholder="you@example.com" required id="eMail">
+                    </label>
+
+                    <label class="input-label">Phone number
+                        <input type="tel" name="phone" placeholder="+234 800 000 0000" required id="pNumber">
+                    </label>
+
+                    <label class="input-label">Password
+                        <input type="password" name="password" placeholder="Create a password" minlength="6" required
+                            id="pass">
+                    </label>
+
+
+
+
+                    <div class="form-actions">
+                        <button onclick="donor()" class="btn get-started" type="submit">Create Account</button>
+                        <button class="btn get-started" type="button"><a style="text-decoration: none;"
+                                href="login.html">ALREADY HAVE AN ACCOUNT</a></button>
+                        <a class="btn" style="text-decoration: none;" href="get.html">Back</a>
+
+
+
+                        </form>
+                    </div>
+
+                </div>
+
+
+        </section>
+    </main>
+
+    <foot>
+        <p
+            style="background: #0b7a35;color: white;text-align: center;position: fixed;bottom: 0;width: 100%;padding:15px ;">
+            &copy; 2025 Zero Hunger | Designed by AirEdge</p>
+    </foot>
+
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js"
+        import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js"
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAD_7x0ZMXWZeDXIgRivZdWHVstj2VTsIA",
+            authDomain: "zero-hunger-d3960.firebaseapp.com",
+            projectId: "zero-hunger-d3960",
+            storageBucket: "zero-hunger-d3960.firebasestorage.app",
+            databaseURL: "https://zero-hunger-d3960-default-rtdb.firebaseio.com",
+            messagingSenderId: "139776321461",
+            appId: "1:139776321461:web:11518bd7c065ca20ec5bfc"
+        };
+
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth();
+        const database = getDatabase();
+
+        const email = eMail.value.trim()
+        const password = pass.value.trim()
+        const firstName = fName.value.trim()
+        const userdonor = "Donor"
+
+        window.donor = async () => {
+            const email = eMail.value.trim()
+            const password = pass.value.trim()
+            const userDonor = "donor".trim()
+            const firstName = fName.value.trim()
+            const surName = sName.value.trim()
+            const number = pNumber.value.trim()
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password)
+                const user = userCredential.user;
+                const uid = user.uid
+
+                await set(ref(database, 'users/donor/' + uid), {
+                    uid: uid,
+                    firstName: firstName,
+                    surName: surName,
+                    email: email,
+                    number: number,
+                    role: userDonor
+                });
+
+                window.location.href = './login.html'
+            }
+            catch (error) {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                // ..
+
+                console.log(error);
+                console.log(errorMessage);
+
+            };
+
+        }
+    </script>
+</body>
+
+</html>

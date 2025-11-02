@@ -1,0 +1,843 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f7f8f5;
+  color: #222;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #0b7a35;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: white;
+}
+
+.logo span {
+  color: #ffe066;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #ffe066;
+}
+
+.get-started {
+  background: #ffe066;
+  color: #0b7a35;
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Hero Section*/
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1556740749-887f6717d7e4') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+/* Mobile nav toggle button */
+.nav-check {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* hamburger label */
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* When checkbox is checked, show the nav as a stacked dropdown */
+.nav-check:checked~nav {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 64px;
+  right: 16px;
+  background: rgba(11, 122, 53, 0.95);
+  padding: 12px;
+  border-radius: 8px;
+  gap: 12px;
+}
+
+/* ensure checkbox is visually hidden but accessible */
+.nav-check:focus+.nav-toggle {
+  outline: 2px solid #ffe066;
+  outline-offset: 3px;
+}
+
+.hero .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 122, 53, 0.8);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  animation: fadeInDown 1.5s ease;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  animation: fadeInUp 2s ease;
+}
+
+/* Role selection and hidden form helpers */
+.hidden {
+  display: none !important;
+}
+
+.role-select p {
+  margin-bottom: 10px;
+  color: #334;
+}
+
+.role-btn {
+  background: #fff;
+  color: #0b7a35;
+  border: 1px solid rgba(11, 122, 53, 0.12);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.role-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.role-fields {
+  margin-top: 8px;
+  background: transparent;
+}
+
+.signup-form .form-actions .btn+.btn {
+  margin-left: 8px;
+}
+
+.hero-btn {
+  background: #ffe066;
+  color: #0b7a35;
+  font-weight: 600;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  background: white;
+}
+
+/*About Section */
+.busy-section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.about {
+  background: #fff;
+}
+
+.about h2 {
+  color: #0b7a35;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.about p {
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 0 1rem;
+}
+
+.about-card {
+  background: #f0f8f3;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+}
+
+.about-card h3 {
+  color: #0b7a35;
+  margin-bottom: 10px;
+}
+
+/* CTA Section*/
+.cta {
+  background: linear-gradient(120deg, #0b7a35, #4caf50);
+  color: white;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.cta p {
+  margin-bottom: 20px;
+}
+
+.btn.large {
+  background: #ffe066;
+  color: #0b7a35;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn.large:hover {
+  background: white;
+}
+
+/* Contact Section*/
+.contact h2 {
+  color: #0b7a35;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 30px;
+}
+
+.contact-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/*Footer */
+footer{
+  
+  background: #0b7a35;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 130px; 
+}
+
+/* Animations*/
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*About Page Styles */
+.about-page {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about-hero {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+  align-items: center;
+  padding: 28px;
+  overflow: hidden;
+}
+
+.about-hero .about-hero-inner {
+  padding-right: 12px;
+}
+
+.about-hero h1 {
+  font-size: 1.9rem;
+  color: #0b7a35;
+  margin-bottom: 12px;
+}
+
+.about-hero .lead {
+  font-size: 1.05rem;
+  color: #4a4f57;
+  margin-bottom: 16px;
+}
+
+.about-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center
+}
+
+.illustration {
+  font-size: 72px;
+  opacity: 0.95
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.mission-card h3 {
+  color: #0b7a35;
+  margin-bottom: 8px
+}
+
+.mission-card p,
+.mission-card ol {
+  color: #444
+}
+
+.impact-section {
+  margin-top: 28px
+}
+
+.impact-section h2 {
+  color: #0b7a35;
+  margin-bottom: 6px
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px
+}
+
+.stat {
+  text-align: center;
+  padding: 18px
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0b7a35
+}
+
+.stat-label {
+  color: #556;
+  margin-top: 6px
+}
+
+.team-section {
+  margin-top: 28px
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 12px
+}
+
+.team-card {
+  text-align: center;
+  padding: 16px
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ffeecd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  font-weight: 700;
+  color: #0b7a35
+}
+
+.help-section {
+  margin-top: 24px;
+  padding: 20px
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px
+}
+
+/* Contact Page Styles */
+.contact-page {
+  padding: 36px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-hero {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.contact-hero h1 {
+  font-size: 1.6rem;
+  color: #0b7a35;
+  margin-bottom: 8px;
+}
+
+.contact-hero .lead {
+  color: #4a4f57;
+  margin-bottom: 6px;
+}
+
+.contact-hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-hero .illustration {
+  font-size: 56px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 18px;
+}
+
+.contact-form h2 {
+  margin-bottom: 8px;
+  color: #0b7a35;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.input-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.input-label input,
+.input-label textarea,
+.input-label select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e8ea;
+  margin-top: 6px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.contact-info h3 {
+  color: #0b7a35;
+  margin-bottom: 8px;
+}
+
+.info-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 10px 0 12px;
+}
+
+.info-list li {
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.map-placeholder {
+  background: linear-gradient(135deg, #fff 0%, #fff8df 100%);
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+  color: #6b6f76;
+  margin-top: 10px;
+}
+
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.faq {
+  margin-top: 18px;
+  padding: 16px;
+}
+
+.faq-item {
+  margin-bottom: 10px;
+}
+
+.faq-item strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Get Started / Signup Page*/
+.get-started-page {
+  padding: 36px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.signup-hero {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 22px;
+  align-items: start;
+  padding: 18px;
+}
+
+.signup-hero-left h1 {
+  font-size: 1.8rem;
+  color: #0b7a35;
+  margin-bottom: 8px;
+}
+
+.signup-hero-left .lead {
+  color: #4a4f57;
+  margin-bottom: 12px;
+}
+
+.signup-form {
+  padding: 14px;
+}
+
+.signup-form h2 {
+  margin-bottom: 10px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.input-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.input-label input,
+.input-label select,
+.input-label textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e8ea;
+  margin-top: 6px;
+}
+
+.benefits {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 8px;
+}
+
+.benefits li {
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.trust {
+  margin-top: 14px;
+  padding: 12px;
+}
+
+/* Google sign-in button and manual sign-up styles */
+.google-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e6e8ea;
+  background: white;
+  cursor: pointer;
+  font-weight: 600
+}
+
+.google-btn:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06)
+}
+
+.google-icon {
+  display: block
+}
+
+.social-divider {
+  text-align: center;
+  margin: 12px 0;
+  position: relative
+}
+
+.social-divider span {
+  background: white;
+  padding: 0 12px;
+  color: #666
+}
+
+.social-divider:before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  border-top: 1px solid #eee
+}
+
+.manual-signup summary {
+  cursor: pointer;
+  padding: 8px 10px;
+  list-style: none;
+  border-radius: 8px;
+  background: #fbfbfb;
+  margin-top: 8px
+}
+
+.manual-signup[open] summary {
+  background: #fff
+}
+
+.oauth-note {
+  margin-top: 10px;
+  color: #777
+}
+
+
+@media (max-width: 900px) {
+  .about-hero {
+    grid-template-columns: 1fr;
+    text-align: center
+  }
+
+  .about-hero-visual {
+    margin-top: 12px
+  }
+
+  .mission-grid {
+    grid-template-columns: 1fr
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr)
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr)
+  }
+
+  .get-started {
+    padding: 10px 16px
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr
+  }
+
+  .form-row {
+    grid-template-columns: 1fr
+  }
+
+  .contact-hero {
+    grid-template-columns: 1fr
+  }
+
+  /* make hero less tall on medium screens */
+  .hero {
+    height: 70vh;
+    padding: 40px 12px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-hero {
+    grid-template-columns: 1fr
+  }
+
+  .signup-hero-right {
+    order: 2
+  }
+
+  .signup-form {
+    order: 1
+  }
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .navbar nav {
+    gap: 1rem;
+  }
+
+  .get-started {
+    padding: 6px 14px;
+    font-size: 0.9rem;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  /* hide normal nav and use toggle menu */
+  .navbar nav {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr
+  }
+
+  .about-hero h1 {
+    font-size: 1.4rem
+  }
+
+  .cta-row {
+    flex-direction: column
+  }
+
+  .contact-hero .illustration {
+    font-size: 44px
+  }
+
+  .contact-page {
+    padding: 20px 12px
+  }
+
+  .signup-hero-left h1 {
+    font-size: 1.4rem
+  }
+
+  .signup-hero .illustration {
+    font-size: 40px
+  }
+}
