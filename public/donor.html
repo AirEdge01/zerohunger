@@ -15,7 +15,7 @@
       padding: 0;
     }
 
-    
+
     nav.navbar {
       background-color: #004643;
     }
@@ -56,7 +56,7 @@
       border-radius: 3px;
     }
 
-    
+
     .donate-container {
       max-width: 600px;
       background-color: #fff;
@@ -101,7 +101,7 @@
       background-color: #0a6b2e;
     }
 
-    
+
     footer {
       background-color: #0b7a35;
       color: white;
@@ -111,7 +111,7 @@
       margin-top: 60px;
     }
 
-    
+
     @media (max-width: 768px) {
       .logo {
         font-size: 1.3rem;
@@ -131,7 +131,7 @@
 </head>
 
 <body>
-  
+
   <nav class="navbar navbar-expand-lg px-4 py-2">
     <div class="container-fluid">
       <div class="logo">ZERO <span>HUNGER</span></div>
@@ -156,7 +156,7 @@
     </div>
   </nav>
 
-  
+
   <main>
     <div class="donate-container">
       <h2>Donate Food</h2>
@@ -183,16 +183,17 @@
     </div>
   </main>
 
-  
-  <footer>
+
+  <footer
+    style="position: fixed;bottom: 0;left: 0;right: 0;background: #0b7a35;color: white;text-align: center;  padding: 10px;z-index: 5;">
     <p>&copy; 2025 Zero Hunger | Designed by AirEdge</p>
   </footer>
 
-  
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+    import { getDatabase, ref, push, set, get } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAD_7x0ZMXWZeDXIgRivZdWHVstj2VTsIA",
@@ -223,8 +224,28 @@
       } else {
         currentUser = user;
         userImg.src = user.photoURL || "https://via.placeholder.com/45";
-        usernameEl.textContent = user.displayName || "Anonymous Donor";
         userEmailEl.textContent = user.email;
+
+        // Prefer showing first + last name from the Realtime Database (stored at users/donor/<uid>).
+        // Fall back to auth.displayName or a generic label if DB data is missing.
+        (async () => {
+          try {
+            const userRef = ref(db, 'users/donor/' + user.uid);
+            const snapshot = await get(userRef);
+            if (snapshot && snapshot.exists()) {
+              const data = snapshot.val();
+              const first = data.firstName || data.firstname || '';
+              const last = data.surName || data.surname || '';
+              const full = (first + ' ' + last).trim();
+              usernameEl.textContent = full || user.displayName || "Anonymous Donor";
+            } else {
+              usernameEl.textContent = user.displayName || "Anonymous Donor";
+            }
+          } catch (err) {
+            console.error('Error fetching user profile:', err);
+            usernameEl.textContent = user.displayName || "Anonymous Donor";
+          }
+        })();
       }
     });
 

@@ -80,6 +80,7 @@
             margin-bottom: 10px;
         }
 
+
         @media (max-width: 768px) {
             header.navbar {
                 flex-direction: column;
@@ -139,6 +140,8 @@
                             <label for="phone" class="form-label">Phone Number</label>
                             <input type="tel" id="phone" class="form-control" required />
                         </div>
+                        <input type="hidden" id="pickDonorId" />
+                        <input type="hidden" id="pickDonationId" />
                         <button type="submit" class="btn btn-success w-100">Submit Request</button>
                     </form>
                 </div>
@@ -146,17 +149,22 @@
         </div>
     </div>
 
-    <footer>
-        <p
-            style="background: #0b7a35; color: white; text-align: center; position: fixed; bottom: 0; left: 0; margin: 10px; width: 100%; padding: 20px 20px;">
-            &copy; 2025 Zero Hunger | Designed by AirEdge
-        </p>
+    <footer style="position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #0b7a35;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  z-index: 5;">
+        <p>&copy; 2025 Zero Hunger | Designed by AirEdge</p>
     </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
-        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
+        import { getDatabase, ref, onValue, remove, set, push } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAD_7x0ZMXWZeDXIgRivZdWHVstj2VTsIA",
@@ -194,8 +202,10 @@
                 donationsList.innerHTML = '';
                 if (snapshot.exists()) {
                     snapshot.forEach(userNode => {
+                        const donorUid = userNode.key;
                         userNode.forEach(donationSnap => {
                             const donation = donationSnap.val();
+                            const donationId = donationSnap.key;
                             donationsList.innerHTML += `
                                 <div class="donation-item">
                                     ${donation.imageUrl ? `<img src="${donation.imageUrl}" alt="Donation Image">` : ''}
@@ -203,13 +213,21 @@
                                     <p class="mb-1">Quantity: ${donation.quantity}</p>
                                     <p class="mb-1"><small>By: ${donation.donorName || 'Anonymous'}</small></p>
                                     <small>Date: ${donation.date}</small><br>
-                                    <button class="btn btn-primary btn-sm mt-2 pick-btn" data-bs-toggle="modal" data-bs-target="#pickItemModal">Pick Item</button>
+                                    <button class="btn btn-primary btn-sm mt-2 pick-btn" data-donor="${donorUid}" data-donation="${donationId}" data-bs-toggle="modal" data-bs-target="#pickItemModal">Pick Item</button>
                                 </div>`;
                         });
                     });
 
                     document.querySelectorAll('.pick-btn').forEach(btn => {
                         btn.addEventListener('click', () => {
+                            const donorId = btn.getAttribute('data-donor');
+                            const donationId = btn.getAttribute('data-donation');
+                            const donorInput = document.getElementById('pickDonorId');
+                            const donationInput = document.getElementById('pickDonationId');
+                            if (donorInput && donationInput) {
+                                donorInput.value = donorId;
+                                donationInput.value = donationId;
+                            }
                             const modal = new bootstrap.Modal(document.getElementById('pickItemModal'));
                             modal.show();
                         });
@@ -241,12 +259,53 @@
                 });
         });
 
-        document.getElementById('pickItemForm').addEventListener('submit', (e) => {
+        document.getElementById('pickItemForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            alert("✅ SUCCESSFULLY REQUESTED ITEM FROM ZERO HUNGER.\nTHE ITEM YOU PICKED WILL BE DELIVERED TO THE REGISTERED ADDRESS ON OR BEFORE 24 HOURS.");
-            const modal = bootstrap.Modal.getInstance(document.getElementById('pickItemModal'));
-            modal.hide();
-            e.target.reset();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const donorId = document.getElementById('pickDonorId').value;
+            const donationId = document.getElementById('pickDonationId').value;
+
+            if (!donorId || !donationId) {
+                alert('Could not determine which donation you picked. Please try again.');
+                return;
+            }
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Processing...'; }
+
+            try {
+                const donationPath = 'donations/' + donorId + '/' + donationId;
+                await remove(ref(db, donationPath));
+
+                // Record the distribution/pickup
+                const distributedRef = ref(db, 'distributed/' + donorId);
+                const newDistributedRef = push(distributedRef);
+                const pickupDate = new Date().toLocaleString();
+
+                await set(newDistributedRef, {
+                    donationId: donationId,
+                    receiverName: fullName,
+                    receiverAddress: address,
+                    receiverPhone: phone,
+                    pickedDate: pickupDate,
+                    status: 'distributed'
+                });
+
+                const modal = bootstrap.Modal.getInstance(document.getElementById('pickItemModal'));
+                modal.hide();
+                e.target.reset();
+
+                // Redirect to donor dashboard
+                window.location.href = './donorDashboard.html';
+            } catch (err) {
+                console.error('Error claiming donation:', err);
+                alert('Failed to claim the donation: ' + (err.message || err));
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Submit Request'; }
+            }
         });
     </script>
 

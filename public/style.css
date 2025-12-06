@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -11,6 +10,7 @@ body {
   color: #222;
   line-height: 1.6;
   scroll-behavior: smooth;
+  padding-bottom: 80px;
 }
 
 /* Navbar */
@@ -286,13 +286,16 @@ body {
 }
 
 /*Footer */
-footer{
-  
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
   background: #0b7a35;
   color: white;
   text-align: center;
-  padding: 1rem;
-  margin-top: 130px; 
+  padding: 10px;
+  z-index: 5;
 }
 
 /* Animations*/
@@ -778,6 +781,20 @@ footer{
   .signup-form {
     order: 1
   }
+
+  /* Stack form action buttons and make them full width on medium screens */
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-actions .btn,
+  .form-actions a.btn {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -839,5 +856,18 @@ footer{
 
   .signup-hero .illustration {
     font-size: 40px
+  }
+
+  /* Tighten spacing for very small screens */
+  .get-started-page {
+    padding: 18px 12px;
+  }
+
+  .signup-form {
+    padding: 10px;
+  }
+
+  .form-actions {
+    gap: 8px;
   }
 }

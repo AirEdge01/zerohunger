@@ -26,7 +26,7 @@
                 <h1>Donor Signup</h1>
                 <p class="lead muted">Thanks for helping fill these details to create a donor account.</p>
 
-                <div class="signup-form card">
+                <form class="signup-form card" id="donorForm">
                     <input type="hidden" name="role" value="donor">
 
                     <div class="form-row">
@@ -51,21 +51,14 @@
                             id="pass">
                     </label>
 
-
-
-
                     <div class="form-actions">
-                        <button onclick="donor()" class="btn get-started" type="submit">Create Account</button>
-                        <button class="btn get-started" type="button"><a style="text-decoration: none;"
-                                href="login.html">ALREADY HAVE AN ACCOUNT</a></button>
+                        <button type="button" onclick="donor()" class="btn get-started">Create Account</button>
+                        <a class="btn get-started"
+                            style="text-decoration: none; color: inherit; display: inline-block; text-align: center; padding: 8px 18px; border-radius: 25px;"
+                            href="login.html">ALREADY HAVE AN ACCOUNT</a>
                         <a class="btn" style="text-decoration: none;" href="get.html">Back</a>
-
-
-
-                        </form>
                     </div>
-
-                </div>
+                </form>
 
 
         </section>
@@ -73,7 +66,7 @@
 
     <foot>
         <p
-            style="background: #0b7a35;color: white;text-align: center;position: fixed;bottom: 0;width: 100%;padding:15px ;">
+            style="position: fixed;bottom: 0;left: 0;right: 0;background: #0b7a35;color: white;text-align: center;padding: 10px;z-index: 5; ;">
             &copy; 2025 Zero Hunger | Designed by AirEdge</p>
     </foot>
 
@@ -98,11 +91,6 @@
         const auth = getAuth();
         const database = getDatabase();
 
-        const email = eMail.value.trim()
-        const password = pass.value.trim()
-        const firstName = fName.value.trim()
-        const userdonor = "Donor"
-
         window.donor = async () => {
             const email = eMail.value.trim()
             const password = pass.value.trim()
@@ -110,6 +98,13 @@
             const firstName = fName.value.trim()
             const surName = sName.value.trim()
             const number = pNumber.value.trim()
+
+            // Validate inputs
+            if (!firstName || !surName || !email || !password || !number) {
+                alert("Please fill in all fields");
+                return;
+            }
+
             try {
                 const userCredential = await createUserWithEmailAndPassword(auth, email, password)
                 const user = userCredential.user;
@@ -124,18 +119,17 @@
                     role: userDonor
                 });
 
+                alert("Account created successfully!");
                 window.location.href = './login.html'
             }
             catch (error) {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-                // ..
 
-                console.log(error);
-                console.log(errorMessage);
-
-            };
-
+                console.log("Error Code:", errorCode);
+                console.log("Error Message:", errorMessage);
+                alert("Error: " + errorMessage);
+            }
         }
     </script>
 </body>

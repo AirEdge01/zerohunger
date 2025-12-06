@@ -26,7 +26,7 @@
                 <h1>Receiver Signup</h1>
                 <p class="lead muted">Please provide details so we can match you with available donations.</p>
 
-                <div class="signup-form card">
+                <form class="signup-form card" id="receiverForm">
                     <input type="hidden" name="role" value="receiver">
 
                     <div class="form-row">
@@ -50,18 +50,14 @@
                             id="pass">
                     </label>
 
-
-
                     <div class="form-actions">
-                        <button class="btn get-started" type="submit" onclick="create()">Create Account</button>
-                        <button class="btn get-started" type="submit"><a style="text-decoration: none; color: green;"
-                                href="./login.html">Already Have An Account</a></button>
-
-
+                        <button class="btn get-started" type="button" onclick="create()">Create Account</button>
+                        <a class="btn get-started"
+                            style="text-decoration: none; color: inherit; display: inline-block; text-align: center; padding: 8px 18px; border-radius: 25px;"
+                            href="./login.html">Already Have An Account</a>
                         <a class="btn" href="get.html">Back</a>
                     </div>
-                    </form>
-                </div>
+                </form>
 
             </div>
 
@@ -70,7 +66,7 @@
 
     <foot>
         <p
-            style="background: #0b7a35;color: white;text-align: center;position: fixed;bottom: 0;width: 100%;padding:15px ;">
+            style="position: fixed;bottom: 0;left: 0;right: 0;background: #0b7a35;color: white;text-align: center;padding: 10px;z-index: 5;">
             &copy; 2025 Zero Hunger | Designed by AirEdge</p>
     </foot>
 
@@ -105,6 +101,12 @@
             const email = mail.value.trim()
             const number = num.value.trim()
 
+            // Validate inputs
+            if (!firstName || !surname || !email || !password || !number) {
+                alert("Please fill in all fields");
+                return;
+            }
+
             try {
                 const userCredential = await createUserWithEmailAndPassword(auth, email, password)
                 const user = userCredential.user;
@@ -119,18 +121,17 @@
                     role: userReceiver
                 });
 
+                alert("Account created successfully!");
                 window.location.href = './login.html'
             }
             catch (error) {
                 const errorCode = error.code;
                 const errorMessage = error.message;
 
-
-                console.log(error);
-                console.log(errorMessage);
-
-            };
-
+                console.log("Error Code:", errorCode);
+                console.log("Error Message:", errorMessage);
+                alert("Error: " + errorMessage);
+            }
         }
     </script>
 </body>
