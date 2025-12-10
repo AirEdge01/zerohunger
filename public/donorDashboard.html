@@ -298,6 +298,9 @@
                 modal.hide();
                 e.target.reset();
 
+                // Inform the user
+                alert('✅ Item successfully donated by Zero Hunger.');
+
                 // Redirect to donor dashboard
                 window.location.href = './donorDashboard.html';
             } catch (err) {
